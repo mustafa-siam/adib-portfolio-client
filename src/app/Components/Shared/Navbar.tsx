@@ -5,10 +5,10 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 const MotionLink = motion.create(Link);
 const NAV_LINKS = [
-  { label: "Process", href: "#process" },
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Process", href: "/#process" },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ];
 

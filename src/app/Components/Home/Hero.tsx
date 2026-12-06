@@ -109,7 +109,7 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.97, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.9, ease: EASE }}
-        className="relative mx-auto h-[720px] w-full max-w-7xl select-none overflow-hidden rounded-[28px] bg-white shadow-[0_10px_40px_rgba(0,0,0,0.06)] md:h-[620px] lg:h-[680px]"
+        className="relative mx-auto h-[720px] w-full max-w-7xl select-none overflow-hidden rounded-[28px]  md:h-[620px] lg:h-[680px]"
       >
         {/* Portrait */}
         <div
