@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef } from "react";
@@ -18,12 +17,12 @@ const EMAIL = "ishraqaladib@gmail.com";
 
 /**
  * TUNING KNOB: portrait size + position inside the card.
- * - w-[..%]      -> bigger number = bigger person
- * - bottom-[-..%] -> more negative = person sits lower (more of the chest is cropped)
- * (mobile -> sm -> lg)
+ * - w-[..%]       -> bigger number = bigger person
+ * - bottom-[..%]  -> tunes where shoulders blend into the white fade
+ * (mobile -> md -> lg)
  */
 const PORTRAIT_POSITION =
-  "bottom-[26%] w-[125%] md:bottom-[-12%] md:w-[112%] lg:bottom-[-13%] lg:w-[92%]";
+  "bottom-[232px] w-[138%] min-[400px]:bottom-[242px] min-[400px]:w-[132%] sm:w-[105%] md:bottom-[-12%] md:w-[112%] lg:bottom-[-13%] lg:w-[92%]";
 
 const FONT_STACK =
   'var(--font-inter), Inter, "Helvetica Neue", Helvetica, Arial, sans-serif';
@@ -109,7 +108,7 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.97, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.9, ease: EASE }}
-        className="relative mx-auto h-[720px] w-full max-w-7xl select-none overflow-hidden rounded-[28px]  md:h-[620px] lg:h-[680px]"
+        className="relative mx-auto h-[calc(100svh-5.5rem)] min-h-[680px] max-h-[820px] w-full max-w-7xl select-none overflow-hidden rounded-[28px] md:h-[620px] md:min-h-0 md:max-h-none lg:h-[680px]"
       >
         {/* Portrait */}
         <div
@@ -137,7 +136,7 @@ export default function Hero() {
                 alt="Ishraq Al Adib"
                 width={0}
                 height={0}
-                sizes="(max-width: 768px) 125vw, 70vw"
+                sizes="(max-width: 768px) 138vw, 70vw"
                 priority
                 draggable={false}
                 style={{ width: "100%", height: "auto" }}
@@ -147,19 +146,19 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Mobile only: white fade */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[62%] bg-gradient-to-t from-white via-white/95 to-transparent md:hidden" />
+        {/* Mobile only: seamless bottom white fade so portrait blends naturally */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[54%] bg-gradient-to-t from-white via-white/95 via-60% to-transparent md:hidden" />
 
         {/* Left: role + headline */}
         <motion.div
           style={{ y: scrollTextY, opacity: scrollTextOpacity }}
-          className="absolute bottom-[200px] left-6 right-6 z-10 md:right-auto md:bottom-10 md:left-10 md:max-w-[60%] lg:bottom-14 lg:left-14"
+          className="absolute bottom-[176px] left-5 right-5 z-10 min-[400px]:bottom-[188px] sm:left-8 sm:right-8 md:right-auto md:bottom-10 md:left-10 md:max-w-[60%] lg:bottom-14 lg:left-14"
         >
           <motion.div style={{ x: textX, y: textY }}>
             <motion.div variants={container} initial="hidden" animate="show">
               <motion.div
                 variants={fadeUp}
-                className="mb-3 flex items-center gap-2 text-xs text-neutral-600 md:mb-4 md:text-sm"
+                className="mb-2.5 flex items-center gap-2 text-xs font-medium text-neutral-600 md:mb-4 md:text-sm"
               >
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60" />
@@ -168,7 +167,7 @@ export default function Hero() {
                 <span>Motion Designer</span>
               </motion.div>
 
-              <h1 className="text-[1.6rem] font-bold leading-[1.08] tracking-[-0.045em] text-neutral-900 min-[400px]:text-[1.85rem] md:text-[2.1rem] lg:text-[2.75rem] xl:text-[3.5rem]">
+              <h1 className="text-[1.75rem] font-bold leading-[1.06] tracking-[-0.045em] text-neutral-900 min-[400px]:text-[2rem] md:text-[2.1rem] lg:text-[2.75rem] xl:text-[3.5rem]">
                 {HEADLINE.map((line) => (
                   <span
                     key={line}
@@ -187,7 +186,7 @@ export default function Hero() {
         {/* Right: intro + CTA */}
         <motion.div
           style={{ y: scrollTextY, opacity: scrollTextOpacity }}
-          className="absolute bottom-6 left-6 right-6 z-10 md:bottom-10 md:left-auto md:right-10 md:max-w-[260px] lg:bottom-14 lg:right-20 lg:max-w-[300px]"
+          className="absolute bottom-6 left-5 right-5 z-10 sm:left-8 sm:right-8 md:bottom-10 md:left-auto md:right-10 md:max-w-[260px] lg:bottom-14 lg:right-20 lg:max-w-[300px]"
         >
           <motion.div style={{ x: textX, y: textY }}>
             <motion.div
@@ -198,7 +197,7 @@ export default function Hero() {
             >
               <motion.p
                 variants={fadeUp}
-                className="text-xs leading-relaxed text-neutral-800 md:text-sm"
+                className="max-w-[340px] text-[13px] leading-relaxed text-neutral-700 md:max-w-none md:text-sm md:text-neutral-800"
               >
                 I&apos;m Ishraq, a motion designer helping SaaS products and
                 WordPress plugins turn complex ideas into clear, compelling
@@ -207,12 +206,12 @@ export default function Hero() {
 
               <motion.a
                 variants={fadeUp}
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=ishraqaladib@gmail.com"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="group relative mt-5 inline-flex items-center gap-3 overflow-hidden rounded-xl bg-neutral-900 px-5 py-3 text-sm font-medium text-white shadow-[0_8px_20px_rgba(0,0,0,0.18)]"
+                className="group relative mt-4 inline-flex items-center gap-3 overflow-hidden rounded-xl bg-neutral-900 px-5 py-3 text-sm font-medium text-white shadow-[0_8px_20px_rgba(0,0,0,0.18)] md:mt-5"
               >
                 <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
